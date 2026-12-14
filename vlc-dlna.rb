@@ -5,21 +5,21 @@
 class VlcDlna < Formula
   desc "DLNA/UPnP media server for VLC with extension and sidebar"
   homepage "https://github.com/MrNedimBoztepe/vlc-dlna"
-  version "0.4.0"
+  version "0.4.1"
   license "GPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.0/vlc-dlna_0.4.0_darwin_amd64.tar.gz"
-      sha256 "8b75a3c1a4f226847c4c8808fbe464ef28c6fc8a17da11ff213b31b527f8ff46"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_darwin_amd64.tar.gz"
+      sha256 "7de52e2660f75eac5a25b002ac106478f52bd9a14a3ee21b49a96a51b5f9dd9b"
 
       define_method(:install) do
         bin.install "vlc-dlna"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.0/vlc-dlna_0.4.0_darwin_arm64.tar.gz"
-      sha256 "67c86157ff35839810663a0b30dab6961ccbd30f807260c25f682ae921aabf4e"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_darwin_arm64.tar.gz"
+      sha256 "176363656f9ca10a5959a8d7986d13a4a040953a5c48397ad634ae68bb78d840"
 
       define_method(:install) do
         bin.install "vlc-dlna"
@@ -29,15 +29,15 @@ class VlcDlna < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.0/vlc-dlna_0.4.0_linux_amd64.tar.gz"
-      sha256 "1a6aa034a1bc3e55b1a2ded5c0a26d734a755307c8989bf9066ce245eae118d1"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_linux_amd64.tar.gz"
+      sha256 "d1ec63e870e70562fe80cbdab110e11d37e50893e94c37c21caa05e212d278bc"
       define_method(:install) do
         bin.install "vlc-dlna"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.0/vlc-dlna_0.4.0_linux_arm64.tar.gz"
-      sha256 "245fdb965d3b1859fc1ef493f0895cfa52daa0be5df1b84938244d639c879494"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_linux_arm64.tar.gz"
+      sha256 "a487c6846bc07b8cad02024ea1bee4c8d4e8695fa854ba7c8ff18f15f61fb52c"
       define_method(:install) do
         bin.install "vlc-dlna"
       end
