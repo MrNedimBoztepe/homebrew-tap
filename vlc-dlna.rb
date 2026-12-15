@@ -5,21 +5,23 @@
 class VlcDlna < Formula
   desc "DLNA/UPnP media server for VLC with extension and sidebar"
   homepage "https://github.com/MrNedimBoztepe/vlc-dlna"
-  version "0.4.1"
+  version "0.5.0"
   license "GPL-3.0-only"
+
+  depends_on "ffmpeg"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_darwin_amd64.tar.gz"
-      sha256 "7de52e2660f75eac5a25b002ac106478f52bd9a14a3ee21b49a96a51b5f9dd9b"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.5.0/vlc-dlna_0.5.0_darwin_amd64.tar.gz"
+      sha256 "8c3de33849a37dc033a4602da0f8aadf2f0265192b663136abf8caf894e11fd7"
 
       define_method(:install) do
         bin.install "vlc-dlna"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_darwin_arm64.tar.gz"
-      sha256 "176363656f9ca10a5959a8d7986d13a4a040953a5c48397ad634ae68bb78d840"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.5.0/vlc-dlna_0.5.0_darwin_arm64.tar.gz"
+      sha256 "f3c54240d0823a315a1bdf844d11b360ead1dace819fdfc9011bd0cc16c64b84"
 
       define_method(:install) do
         bin.install "vlc-dlna"
@@ -29,15 +31,15 @@ class VlcDlna < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_linux_amd64.tar.gz"
-      sha256 "d1ec63e870e70562fe80cbdab110e11d37e50893e94c37c21caa05e212d278bc"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.5.0/vlc-dlna_0.5.0_linux_amd64.tar.gz"
+      sha256 "2d1402e6705e9bcffb152fbfa83dd86f36860f95a59764f96c44ac3f57bd2b21"
       define_method(:install) do
         bin.install "vlc-dlna"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.4.1/vlc-dlna_0.4.1_linux_arm64.tar.gz"
-      sha256 "a487c6846bc07b8cad02024ea1bee4c8d4e8695fa854ba7c8ff18f15f61fb52c"
+      url "https://github.com/MrNedimBoztepe/vlc-dlna/releases/download/v0.5.0/vlc-dlna_0.5.0_linux_arm64.tar.gz"
+      sha256 "3ec9d65025b348b29d39aa6e31e3e1fcdcbd5ff84d4251fbda60cc61ef53b071"
       define_method(:install) do
         bin.install "vlc-dlna"
       end
@@ -49,7 +51,7 @@ class VlcDlna < Formula
       Run this once after installing and after every upgrade:
         vlc-dlna install
       It sets up the VLC extension and sidebar and starts the server at login.
-      For converting and thumbnails: brew install ffmpeg mediainfo
+      ffmpeg comes along for converting, thumbnails and metadata.
     EOS
   end
 
